@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Jogo web de adivinhação de livros — dicas, palpites e placar." />
+  <title>Adivinha Livro — Joguinho Web</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <img src="assets/img/logo.svg" class="logo" alt="" />
+      <div>
+        <h1>Adivinha Livro</h1>
+        <div class="muted small">Dicas, palpites e pontuação — direto no navegador</div>
+      </div>
+    </div>
+    <div class="kpis">
+      <a class="btn btn-ghost small" href="assets/data/livros.csv" download>Baixar CSV modelo</a>
+      <div class="pill">Recorde: <span id="hi-name">—</span> <strong id="hi-points">0</strong> pts</div>
+      <div class="pill">Rodada <strong id="round-now">0</strong>/<span id="round-total">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Configurações / Início -->
+    <section class="card" id="setup">
+      <div class="row">
+        <div class="spacer">
+          <label for="player">Seu nome</label><br/>
+          <input id="player" type="text" placeholder="Jogador(a)" />
+        </div>
+        <div>
+          <label for="rounds">Rodadas</label><br/>
+          <input id="rounds" type="number" min="1" value="5" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="spacer">
+          <label>Carregar lista personalizada (CSV)</label><br/>
+          <input id="csv" type="file" accept=".csv" />
+          <div class="hint">Cabeçalho esperado: <code>titulo,autor,ano,genero,descricao,pais</code></div>
+          <div class="hint" id="csv-info"></div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">Iniciar jogo</button>
+      </div>
+    </section>
+
+    <!-- Área do jogo -->
+    <section class="grid" id="game" hidden>
+      <div class="card">
+        <div class="row">
+          <div class="pill">Tentativas: <strong id="tries">5</strong></div>
+          <div class="pill">Pontos desta rodada: <strong id="round-points">10</strong></div>
+          <div class="pill">Total: <strong id="total-points">0</strong></div>
+          <div class="pill">Livro #<span id="book-idx">1</span></div>
+        </div>
+
+        <div class="tips" id="tips"></div>
+
+        <div class="out" id="status" role="status" aria-live="polite"></div>
+
+        <div class="row" style="margin-top:12px">
+          <input id="guess" type="text" placeholder="Digite seu palpite (título do livro)" style="flex:1" />
+          <button class="btn btn-success" id="btn-guess">Chutar</button>
+          <button class="btn" id="btn-hint">Dica (−2)</button>
+          <button class="btn btn-ghost" id="btn-skip">Pular</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="center">
+          <div>
+            <div class="muted small">Progresso da rodada</div>
+            <div class="progress" style="margin-top:6px"><div class="bar" id="bar"></div></div>
+          </div>
+          <button class="btn btn-danger" id="btn-end">Novo jogo</button>
+        </div>
+        <div style="margin-top:14px" class="small muted">
+          Regras: começa com 10 pontos por livro. Cada <span class="kbd">Dica</span> custa −2 (mínimo 1 se acertar). Palpite errado custa −1.
+          Você tem 5 tentativas. Critérios de acerto toleram variações (acentos, maiúsculas/minúsculas e pequenas diferenças).
+        </div>
+      </div>
+    </section>
+
+    <!-- Fim -->
+    <section class="card" id="game-over" hidden>
+      <h2 style="margin:0 0 8px">Fim de jogo</h2>
+      <div class="row">
+        <div class="pill">Rodadas jogadas: <strong id="played">0</strong></div>
+        <div class="pill">Pontuação total: <strong id="final-points">0</strong></div>
+      </div>
+      <div class="out" id="hi-msg"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-primary" id="btn-restart">Jogar novamente</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="center">
+    <div class="small muted">Dica: você pode colar sua lista de livros num CSV e carregar pelo botão de arquivo.</div>
+    <div class="small muted">Feito com HTML, CSS e JS puros.</div>
+  </footer>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
